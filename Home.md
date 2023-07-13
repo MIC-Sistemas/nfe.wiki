@@ -6,6 +6,8 @@ Definição de padrão de integração requerido pela MIC Sistemas para recepç�
 ## Detalhamento
 A MIC Sistemas criou um padrão da API requerido para o cliente que deseja receber os XMLs da NF-e via integração.  
 
+**O Cliente deverá construir uma API seguindo o seguinte padrão para que a aplicação da MIC possa se conectar e enviar os XMLs de forma automática.**  
+
 Através dessa API REST, o cliente receberá os XMLs de NF-e, Eventos (Cancelamento, EPEC, CC-e) e Inutilização  referente à todas as unidades do grupo, no momento da autorização pela SEFAZ.  
 
 ### Autenticação via token
