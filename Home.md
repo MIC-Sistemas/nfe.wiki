@@ -84,5 +84,7 @@ Connection: keep-alive
 Response code: 200; Time: 128ms (128 ms); Content length: 0 bytes (0 B)
 ```
 
-Para testar sua aplicação, indicamos utilizar o arquivo de importação do Postman:
+### Testes
+
+Para testar se sua aplicação está seguindo o padrão proposto pela MIC Sistemas, indicamos utilizar o arquivo de importação do Postman:
 [arquivo de importação do Postman](https://github.com/MIC-Sistemas/nfe/blob/master/API%20MIC%20Padrao.postman_collection.json)
