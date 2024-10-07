@@ -12,14 +12,8 @@ Através dessa API REST, o cliente receberá os XMLs de NF-e, Eventos (Cancelame
 
 ### Autenticação via token
 Requerido autenticação por token que será adquirido através do seguinte serviço utilizando o padrão **OAuth2 - Client Credentials**, indicado para integração entre sistemas. 
- ```
-POST {{base_url}}/oauth2/token
-Content-Type: application/x-www-form-urlencoded
-Authorization: Basic dXNlcl9taWM6YWJjMTIz
 
-grant_type=client_credentials
-```
-Exemplo da mesma requisição utilizando **curl**:
+Exemplo da requisição utilizando **curl**:
 ```
 curl --request POST \
   --url  {{base_url}}/oauth2/token \
