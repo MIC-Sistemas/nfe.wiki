@@ -24,8 +24,7 @@ Exemplo da mesma requisição utilizando **curl**:
 curl --request POST \
   --url  {{base_url}}/oauth2/token \
   --header 'Authorization: Basic dXNlcl9taWM6YWJjMTIz' \
-  --header 'Content-Type: application/x-www-form-urlencoded' \
-  --data grant_type=client_credentials
+  --form 'grant_type="client_credentials"'
 ```
 Obs.: O conteúdo acima (**dXNlcl9taWM6YWJjMTIz**) é o **usuário:senha** codificado em [Base64](https://www.base64encode.org/) (**user_mic**:**abc123**)
 
