@@ -6,15 +6,15 @@ Definição de padrão de integração requerido pela MIC Sistemas para recepç�
 ## Detalhamento
 A MIC Sistemas criou um padrão da API requerido para o cliente que deseja receber os XMLs da NF-e via integração.  
 
-**O **Cliente** que deseja que a MIC envie os XMLs via integração **deverá construir uma API** seguindo o seguinte padrão para que a aplicação da MIC possa se conectar e enviar os XMLs de forma automática.**  
+O **Cliente** que deseja que a MIC envie os XMLs via integração **deverá construir uma API** seguindo o seguinte padrão para que a aplicação da MIC possa se conectar e enviar os XMLs de forma automática.  
 
-Através dessa API construida pelo cliente, a MIC Sistemas enviará os XMLs de NF-e, Eventos (Cancelamento, EPEC, CC-e) e Inutilização referente à todas as unidades do grupo, no momento da autorização pela SEFAZ.  
+Através dessa **API construida pelo cliente**, a **MIC Sistemas enviará os XMLs** de NF-e, Eventos (Cancelamento, EPEC, CC-e) e Inutilização referente à todas as unidades do grupo, no momento da autorização pela SEFAZ.  
 
 ### Autenticação via token
 Requerido autenticação por token que será adquirido através do seguinte serviço utilizando o padrão **OAuth2 - Client Credentials**, indicado para integração entre sistemas. 
 
 Exemplo da requisição utilizando **curl**:
-```
+```bash
 curl --request POST \
   --url  {{base_url}}/oauth2/token \
   --header 'Authorization: Basic dXNlcl9taWM6YWJjMTIz' \
@@ -27,7 +27,7 @@ Retorno esperado no formato **JSON**.
 **access_token** - Token de acesso (**opaque** ou **jwt**) gerado para utilização na API.  
 **token_type** - Tipo de token esperado é o **Bearer**.  
 **expires_in** - Indica por quanto tempo o Token de Acesso é válido (em segundos).  
-```
+```json
 {
 	"access_token": "yPoz7ycx-ORph8r_r-xOiR85wwA1ZQgzqgFpXNgDF6stntawWuJhIX8eW4yK5oBK9_25v0lQRDEQMF4krWmblF2LVEQ5hxXKXrmdxTCG_aA2D4nd06-h_yudzZYScMSC",
 	"token_type": "Bearer",
@@ -36,7 +36,7 @@ Retorno esperado no formato **JSON**.
 ```
 ### Recurso de Recepção de XML
 A API Rest receberá os XMLs gerados pela MIC Sistemas através do seguinte recurso.  
-```
+```bash
 POST {{base_url}}/v1/nfe/xml
 Authorization: Bearer yPoz7ycx-ORph8r_r-xOiR85wwA1ZQgzqgFpXNgDF6stntawWuJhIX8eW4yK5oBK9_25v0lQRDEQMF4krWmblF2LVEQ5hxXKXrmdxTCG_aA2D4nd06-h_yudzZYScMSC
 Content-Type: multipart/form-data; boundary=WebAppBoundary
@@ -49,14 +49,14 @@ Content-Type: text/xml
 --WebAppBoundary--
 ```
 Exemplo da mesma requisição usando curl
-```
+```bash
 curl --request POST \
   --url {{base_url}}/v1/nfe/xml \
   --header 'Authorization: Bearer yPoz7ycx-ORph8r_r-xOiR85wwA1ZQgzqgFpXNgDF6stntawWuJhIX8eW4yK5oBK9_25v0lQRDEQMF4krWmblF2LVEQ5hxXKXrmdxTCG_aA2D4nd06-h_yudzZYScMSC' \
   --form 'xml=@"/nfe.xml"'
 ```
 Resposta esperada
-```
+```bash
 HTTP/1.1 200 
 Vary: Origin
 Vary: Access-Control-Request-Method
