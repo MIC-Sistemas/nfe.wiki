@@ -10,7 +10,7 @@ O **Cliente** que deseja que a MIC envie os XMLs via integração **deverá cons
 
 Através dessa **API construida pelo cliente**, a **MIC Sistemas enviará os XMLs** de NF-e, Eventos (Cancelamento, EPEC, CC-e) e Inutilização referente à todas as unidades do grupo, no momento da autorização pela SEFAZ.  
 
-![](https://github.com/MIC-Sistemas/nfe/blob/master/integracaoMIC.png)
+![](https://github.com/MIC-Sistemas/nfe/blob/master/integracaoXmlMic.png)
 
 ### Autenticação via token
 Requerido autenticação por token que será adquirido através do seguinte serviço utilizando o padrão **OAuth2 - Client Credentials**, indicado para integração entre sistemas. 
